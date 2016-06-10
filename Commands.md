@@ -58,3 +58,19 @@ docker run -p 5000:5000 -v "$(pwd)"/app:/app identidock
 docker port <container-name/id>
 ```
 
+
+
+# Example 4:
+
+```
+# Running docker-compose
+docker compose up
+
+
+# Build an existing image
+docker-compose build
+
+# Run compose after build (Build)
+docker-compose up -d
+```
+
