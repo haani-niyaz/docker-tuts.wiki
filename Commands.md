@@ -39,6 +39,10 @@ docker run --rm --volumes-from myredis -v $(pwd)/backup:/backup debian cp /data/
 # Build container
 docker build -t identidock .
 
+# Pass an environment variable to container
+docker run -e "ENV=DEV" -p 5000:5000 identidock
+
+
 # Run container while exposing port <host-port>:<container-port>
 docker run -d -p 5000:5000 identidock
 ```
