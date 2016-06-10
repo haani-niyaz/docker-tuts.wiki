@@ -81,3 +81,4 @@ docker-compose up -d
 docker run --name dnmonster amouat/dnmonster:1.0
 
 docker run -p 5000:5000 -e "ENV=DEV" -v "$(pwd)"/app:/app --link dnmonster:dnmonster --name identidock identidock
+```
