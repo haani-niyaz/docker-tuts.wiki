@@ -60,7 +60,7 @@ docker port <container-name/id>
 
 
 
-# Example 4:
+### Example 4:
 
 ```
 # Running docker-compose
@@ -74,3 +74,10 @@ docker-compose build
 docker-compose up -d
 ```
 
+
+### Example 5:
+
+```
+docker run --name dnmonster amouat/dnmonster:1.0
+
+docker run -p 5000:5000 -e "ENV=DEV" -v "$(pwd)"/app:/app --link dnmonster:dnmonster --name identidock identidock
