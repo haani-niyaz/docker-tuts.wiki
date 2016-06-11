@@ -1,3 +1,6 @@
+# Linking Basics
+
+
 ### Run a redis container with name 'myredis'
 `docker run --name myredis -d redis`
 
