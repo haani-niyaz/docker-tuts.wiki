@@ -1,3 +1,5 @@
+Networking Crumbs
+
 #### What is the difference between `EXPOSE` in a Dockerfile and publish when you run the container?
 
 If you `EXPOSE` a port, the service in the container is not accessible from outside Docker, but from inside other Docker containers. So this is good for inter-container communication.
