@@ -1,4 +1,4 @@
-Networking Crumbs
+# Networking Crumbs
 
 #### What is the difference between `EXPOSE` in a Dockerfile and publish when you run the container?
 
