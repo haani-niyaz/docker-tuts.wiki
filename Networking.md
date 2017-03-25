@@ -14,3 +14,5 @@ If you do `-p`, but do not `EXPOSE`, Docker does an implicit `EXPOSE`. This is b
 #### Check port bindings
 `docker port <container-name/id>`
 
+### How to use `docker --port`?
+`docker -p <host-port>:<container-port> --name blog tutum/wordpress`
