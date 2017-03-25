@@ -16,3 +16,21 @@ If you do `-p`, but do not `EXPOSE`, Docker does an implicit `EXPOSE`. This is b
 
 ### How to use `docker --port`?
 `docker -p <host-port>:<container-port> --name blog tutum/wordpress`
+
+
+### Run a redis container with name 'myredis'
+`docker run --name myredis -d redis`
+
+
+### Run another container with the redis-cli
+```
+# --link : link 'myredis' to the new container and use  the 'redis' as the name inside the new container
+docker --rm -it --link myredis:redis redis /bin/bash
+```
+
+Another example:
+
+`docker run  --name wordpress-mysql -e MYSQL_ROOT_PASSWORD=password -d mysql`
+
+`docker run --name wordpress --link wordpress-mysql:mysql -p 80:80  -d wordpress`
+
