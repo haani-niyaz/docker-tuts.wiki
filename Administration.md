@@ -13,3 +13,10 @@ Restart flags:
 Example:
 `docker run -d --restart=always centos echo done`
 
+
+### Running docker from a different partition
+
+`docker daemon -g /your/custom/path`
+
+**NOTE:** This will not transfer the images and containers from previously run docker daemon.
+
