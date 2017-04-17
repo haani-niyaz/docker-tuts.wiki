@@ -1,6 +1,6 @@
 # Networking Crumbs
 
-#### What is the difference between `EXPOSE` in a Dockerfile and publish when you run the container?
+### What is the difference between `EXPOSE` in a Dockerfile and publish when you run the container?
 
 If you `EXPOSE` a port, the service in the container is not accessible from outside Docker, but from inside other Docker containers. So this is good for inter-container communication.
 
@@ -34,3 +34,13 @@ Another example:
 
 `docker run --name wordpress --link wordpress-mysql:mysql -p 80:80  -d wordpress`
 
+
+#### Retain container's bash history
+
+Append commands you run inside a container to the host's `~/.bash_history` file
+
+```
+docker run -e HIST_FILE=/root/.bash_history \
+-v $HOME/.bash_history:/root/.bash_history \
+-ti ubuntu /bin/bash
+```
