@@ -1,6 +1,6 @@
 # Volume Crumbs
 
-#### Bind Mount a Host Volume
+#### Host Volume
 
 Bind mount source code dir on the host over the top of the one inside the container.
 In the example below it overrides the `/app` dir inside the container and will also be writable.
@@ -13,7 +13,7 @@ docker run -p 5000:5000 -v "$(pwd)"/app:/app identidock
 **NOTE:**
 You need to mount volumes to see live code changes.
 
-#### Docker Volume
+#### Managed Volumes
 
 ```
 $ docker container run --volume /var/lib/cassandra/data --name cass-shared alpine echo Data Container
