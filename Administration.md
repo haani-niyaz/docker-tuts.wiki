@@ -1,7 +1,7 @@
 ## Admin Crumbs
 
 ### Remove stopped containers
-`docker rm -v $(docker ps -a -f status=exited | grep '<container-name>' |  | cut -d' ' -f 1)`
+`$ docker rm -v $(docker ps -a -f status=exited | grep '<container-name>' |  | cut -d' ' -f 1)`
 
 ### Restart policies
 
@@ -11,12 +11,12 @@ Restart flags:
 - `on-failure:<max-retry>` (Restart on only failure with maximum number of retries)
 
 Example:
-`docker run -d --restart=always centos echo done`
+`$ docker run -d --restart=always centos echo done`
 
 
 ### Running docker from a different partition
 
-`docker daemon -g /your/custom/path`
+`$ docker daemon -g /your/custom/path`
 
 **NOTE:** This will not transfer the images and containers from previously run docker daemon.
 
@@ -71,3 +71,17 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 
 ```
 
+
+### Run docker within host PID namespace
+
+`$ docker run --pid host busybox:latest ps`
+
+
+### Get container ID
+
+`$ docker container ls --latest --quiet`
+
+
+### Stopping containers
+
+Only use the `docker container rm -f` command if the container must be stopped in the standard 30 secs stop time.
