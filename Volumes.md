@@ -1,5 +1,7 @@
 # Volume Crumbs
 
+## Types
+
 #### Host Volume
 
 Bind mount source code dir on the host over the top of the one inside the container.
@@ -49,5 +51,12 @@ the `source` path is the host directory path is mapped to the container `destina
 $ docker volume create cass-shared
 $ docker container run -d --volume cass-shared:/var/lib/cassandra/data  --name cass1 cassandra:2.2
 
+```
 
+## Misc Commands
+
+Bind mount directory and make it read only:
+
+```
+$ docker container run -p 80:80 -v ~/files:/usr/local/apache2/htdocs/:ro httpd:latest
 ```
