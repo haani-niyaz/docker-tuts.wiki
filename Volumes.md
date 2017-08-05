@@ -46,7 +46,7 @@ the `source` path is the host directory path is mapped to the container `destina
  Alternate using `docker volume create`:
 
 ```
-docker volume create cass-shared
+$ docker volume create cass-shared
 $ docker container run -d --volume cass-shared:/var/lib/cassandra/data  --name cass1 cassandra:2.2
 
 
