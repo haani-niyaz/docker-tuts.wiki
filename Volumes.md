@@ -23,7 +23,8 @@ $ docker container run --volume /var/lib/cassandra/data --name cass-shared alpin
 # Uses volume defintion from the cass-shared container
 # /var/lib/cassandra/data points to host directory  
 $ docker container run -d --volumes-from cass-shared --name cass1 cassandra:2.2
- ```
+
+```
 
 
 If you run `docker inspect cass-shared` you will see the following:
