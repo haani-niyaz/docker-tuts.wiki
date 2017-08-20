@@ -2,7 +2,7 @@
 
 ## Types
 
-#### Host Volume
+### Host Volume
 
 Bind mount source code dir on the host over the top of the one inside the container.
 In the example below it overrides the `/app` dir inside the container and will also be writable.
@@ -15,7 +15,7 @@ docker run -p 5000:5000 -v "$(pwd)"/app:/app identidock
 **NOTE:**
 You need to mount volumes to see live code changes.
 
-#### Managed Volumes
+### Managed Volumes
 
 ```
 $ docker container run --volume /var/lib/cassandra/data --name cass-shared alpine echo Data Container
@@ -53,6 +53,20 @@ $ docker volume create cass-shared
 $ docker container run -d --volume cass-shared:/var/lib/cassandra/data  --name cass1 cassandra:2.2
 
 ```
+
+#### Data-packed Volume Containers
+
+You can seed volume data from the image layers. At container creation time the data 
+is copied into the volume and is accessible to any container that uses the volume container.
+
+
+```
+$ docker container --name dpvc --volume /config dockerinaction/ch4_packed /bin/sh -c 'cp /packed/* /config'
+
+$ docker container -rm --volumes-from dpvc alpine:latest ls -la /config
+
+```
+
 
 ## Misc Commands
 
