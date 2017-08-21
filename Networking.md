@@ -14,7 +14,7 @@ If you use **publish** with `-p`, but do not `EXPOSE`, Docker does an implicit `
 #### Check port bindings
 `docker port <container-name/id>`
 
-### How to use `docker --port`?
+### How to use `docker -p`?
 `docker -p <host-port>:<container-port> --name blog tutum/wordpress`
 
 
