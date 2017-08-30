@@ -1,5 +1,6 @@
 # Volume Crumbs
 
+
 ## Types
 
 ### Host Volume
@@ -67,6 +68,22 @@ $ docker container -rm --volumes-from dpvc alpine:latest ls -la /config
 
 ```
 
+#### Polymorphic Container Pattern
+
+Use volumes to inject different behaviours without modifying the underlying image.
+
+```
+
+# Create a 'tools' volume container
+$ docker container run --name tools --volume /options dockerinaction/ch4_tools
+
+# Share 'tools' volume with application
+$ docker container run -d --name important_application --volumes-from tools dockerinaction/ch4_ia
+
+# Inspect application from diagnostics available in 'tools' volume
+$ docker exec important_application /operations/tools/diagnostics
+
+```
 
 ## Misc Commands
 
